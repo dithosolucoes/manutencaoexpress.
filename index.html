@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express Tech | Manutenção Express em Betim</title>
+    <meta name="description" content="Especialistas em reparos de Celulares, Notebooks, PCs, TVs e mais. Atendimento personalizado e agilidade no Centro de Betim.">
+    
+    <!-- Google Fonts: Space Grotesk (Tech/Modern) & Inter (Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for New Identity -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        express: {
+                            DEFAULT: '#F9FF00', // Vibrante Yellow from Logo
+                        },
+                        whatsapp: '#25D366', // Official WhatsApp Green
+                        onyx: {
+                            900: '#050505',
+                            800: '#0A0A0A',
+                            700: '#121212',
+                        }
+                    },
+                    boxShadow: {
+                        'yellow-glow': '0 0 25px rgba(249, 255, 0, 0.25)',
+                        'yellow-intense': '0 0 45px rgba(249, 255, 0, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Modern Design Utilities */
+        .yellow-gradient {
+            background: linear-gradient(135deg, #FFFF55 0%, #F9FF00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .yellow-bg {
+            background: #F9FF00;
+        }
+
+        .yellow-border {
+            border-image: linear-gradient(135deg, #FFFF55, #F9FF00) 1;
+        }
+
+        .hero-mesh {
+            background-color: #050505;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(249, 255, 0, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(249, 255, 0, 0.05) 0px, transparent 50%);
+        }
+
+        .glass-dark {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tech-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F9FF00' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Hover animation */
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            filter: drop-shadow(0 0 10px #F9FF00);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+
+        /* FAQ Accordion Styles */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+        .faq-header svg {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-onyx-900 text-gray-200 antialiased overflow-x-hidden selection:bg-express selection:text-onyx-900">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-dark border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#home" class="flex items-center">
+                    <h1 class="font-display font-bold text-3xl tracking-wide text-white uppercase">
+                        <span class="font-sans tracking-tighter">[</span>E<span class="text-express">X</span>PRESS
+                    </h1>
+                </a>
+                <div class="hidden md:flex space-x-10 items-center">
+                    <a href="#home" class="text-sm font-medium hover:text-express transition-colors">Início</a>
+                    <a href="#services" class="text-sm font-medium hover:text-express transition-colors">Serviços</a>
+                    <a href="#about" class="text-sm font-medium hover:text-express transition-colors">A Clínica</a>
+                    <a href="#faq" class="text-sm font-medium hover:text-express transition-colors">Dúvidas</a>
+                    <a href="#contact" class="px-6 py-2.5 yellow-bg text-onyx-900 text-sm font-bold rounded-full hover:shadow-yellow-intense transition-all duration-300 transform hover:-translate-y-0.5">Orçamento VIP</a>
+                </div>
+                <!-- Mobile Menu -->
+                <div class="md:hidden flex items-center">
+                    <a href="https://wa.me/5531971432275" class="p-2 text-express">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-mesh min-h-screen flex items-center justify-center pt-20 px-4 tech-pattern">
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <div class="inline-block px-4 py-1.5 mb-8 rounded-full bg-express/10 border border-express/30 backdrop-blur-md">
+                <span class="yellow-gradient font-bold text-xs uppercase tracking-[0.3em]">Atendimento Personalizado em Betim</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white leading-[1.1] mb-8 tracking-tighter">
+                Manutenção <span class="yellow-gradient">Express</span> <br/>
+                <span class="italic text-white underline decoration-express/50 decoration-4">Rápida e Garantida</span>.
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto mb-12 font-light leading-relaxed">
+                Problemas com celulares, computadores ou outros eletrônicos? Resolvemos agora com o melhor atendimento de Betim e região.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="https://wa.me/5531971432275" class="group relative w-full sm:w-auto px-10 py-5 yellow-bg text-onyx-900 font-extrabold rounded-full shadow-yellow-glow hover:shadow-yellow-intense transition-all duration-500 flex items-center justify-center gap-3 transform hover:-translate-y-1">
+                    <span>RESOLVER MEU PROBLEMA AGORA</span>
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </a>
+                <a href="#" id="ver-servicos-btn" class="w-full sm:w-auto px-10 py-5 bg-white/5 backdrop-blur-md border border-white/10 text-white font-bold rounded-full hover:bg-white/10 transition-all text-center">
+                    Ver Serviços
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Bar -->
+    <section class="bg-onyx-800 py-12 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 overflow-hidden">
+            <p class="text-center text-gray-600 text-[10px] font-bold uppercase tracking-[0.4em] mb-10">Laboratório Especialista em Marcas Global</p>
+            <div class="flex flex-wrap justify-center gap-12 md:gap-24 opacity-30 grayscale hover:grayscale-0 transition-all duration-700">
+                <span class="text-2xl font-bold text-white">Apple</span>
+                <span class="text-2xl font-bold text-white">Dell</span>
+                <span class="text-2xl font-bold text-white">Samsung</span>
+                <span class="text-2xl font-bold text-white">Motorola</span>
+                <span class="text-2xl font-bold text-white">LG</span>
+                <span class="text-2xl font-bold text-white">HP</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Laboratory Section -->
+    <section id="about" class="py-24 md:py-32 bg-onyx-900 relative overflow-hidden">
+        <div class="absolute top-1/4 -right-20 w-96 h-96 yellow-bg rounded-full blur-[150px] opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-20">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1597733336794-12d05021d510?q=80&w=1000&auto=format&fit=crop" alt="Laboratório Express Tech" class="w-full h-[600px] object-cover opacity-80">
+                        <div class="absolute inset-0 bg-gradient-to-t from-onyx-900 via-transparent to-transparent"></div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <div class="inline-flex items-center gap-3 bg-express/10 border border-express/30 px-4 py-2 rounded-full mb-6 shadow-yellow-glow">
+                        <svg class="w-5 h-5 text-express" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                        <span class="text-express font-bold text-sm uppercase tracking-widest">Especialista Certificado</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-8">
+                        Engenharia Clínica para seu <span class="yellow-gradient">Ativo Digital</span>.
+                    </h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-lg font-light">
+                        Na <strong>Express Tech</strong>, não apenas "consertamos" aparelhos. Realizamos micro-soldagem em nível de placa lógica utilizando microscopia trincocular. 
+                    </p>
+                    <p class="text-gray-400 mb-10 leading-relaxed text-lg font-light">
+                        Enquanto a maioria das lojas sugere a troca completa da placa (que custa 80% do valor do aparelho), nós recuperamos o componente original, economizando seu dinheiro e mantendo a integridade do seu hardware.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-24 bg-onyx-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white">Nossos <span class="yellow-gradient">Serviços</span></h2>
+                <div class="w-24 h-1 yellow-bg mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Celulares -->
+                <div class="service-card group glass-dark p-8 rounded-3xl border border-white/5 hover:border-express/30 transition-all duration-500 hover:-translate-y-2">
+                    <div class="service-icon w-16 h-16 bg-express/10 rounded-2xl flex items-center justify-center mb-8 text-express transition-all duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Celulares</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Troca de tela, bateria, conectores e reparos em placa.</p>
+                </div>
+                <!-- Notebooks -->
+                <div class="service-card group glass-dark p-8 rounded-3xl border border-white/5 hover:border-express/30 transition-all duration-500 hover:-translate-y-2">
+                    <div class="service-icon w-16 h-16 bg-express/10 rounded-2xl flex items-center justify-center mb-8 text-express transition-all duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Notebooks</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Upgrades, limpeza térmica, reparo de carcaça e teclado.</p>
+                </div>
+                <!-- PCs -->
+                <div class="service-card group glass-dark p-8 rounded-3xl border border-white/5 hover:border-express/30 transition-all duration-500 hover:-translate-y-2">
+                    <div class="service-icon w-16 h-16 bg-express/10 rounded-2xl flex items-center justify-center mb-8 text-express transition-all duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 11v8h14v-8M5 11V7a2 2 0 012-2h10a2 2 0 012 2v4M5 11h14M8 15h.01M12 15h.01M16 15h.01"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">PCs e Desktops</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Formatação, montagem, upgrade e diagnóstico completo.</p>
+                </div>
+                <!-- Impressoras -->
+                <div class="service-card group glass-dark p-8 rounded-3xl border border-white/5 hover:border-express/30 transition-all duration-500 hover:-translate-y-2">
+                    <div class="service-icon w-16 h-16 bg-express/10 rounded-2xl flex items-center justify-center mb-8 text-express transition-all duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Impressoras</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Manutenção preventiva, desentupimento e reparo de fusores.</p>
+                </div>
+                <!-- Tablets -->
+                <div class="service-card group glass-dark p-8 rounded-3xl border border-white/5 hover:border-express/30 transition-all duration-500 hover:-translate-y-2">
+                    <div class="service-icon w-16 h-16 bg-express/10 rounded-2xl flex items-center justify-center mb-8 text-express transition-all duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.5H6.75a2.25 2.25 0 00-2.25 2.25v10.5a2.25 2.25 0 002.25 2.25h10.5a2.25 2.25 0 002.25-2.25V11.25M12 4.5v15m0-15h6.75a2.25 2.25 0 012.25 2.25v2.25"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Tablets</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Reparo de telas, baterias e softwares para todas as marcas.</p>
+                </div>
+                 <!-- TVs -->
+                <div class="service-card group glass-dark p-8 rounded-3xl border border-white/5 hover:border-express/30 transition-all duration-500 hover:-translate-y-2">
+                    <div class="service-icon w-16 h-16 bg-express/10 rounded-2xl flex items-center justify-center mb-8 text-express transition-all duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 20.25h12m-7.5-3.75v3.75m4.5-3.75v3.75m-7.5-3.75L3 16.5m18 0l-3.75 3.75M3 16.5a2.25 2.25 0 01-2.25-2.25V6.75A2.25 2.25 0 013 4.5h18a2.25 2.25 0 012.25 2.25v7.5A2.25 2.25 0 0121 16.5M16.5 12a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Televisores</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Conserto de placas, telas (sob consulta) e sistemas smart.</p>
+                </div>
+                <!-- TV Box -->
+                <div class="service-card group glass-dark p-8 rounded-3xl border border-white/5 hover:border-express/30 transition-all duration-500 hover:-translate-y-2">
+                    <div class="service-icon w-16 h-16 bg-express/10 rounded-2xl flex items-center justify-center mb-8 text-express transition-all duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 7.5l-2.25-1.313M21 7.5v10.5a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18V7.5m18 0l-9-5.25L3 7.5m18 0l-9 5.25-9-5.25"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">TV Box</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Atualização de sistema, reparo de conectores e fontes.</p>
+                </div>
+                <!-- Radios -->
+                <div class="service-card group glass-dark p-8 rounded-3xl border border-white/5 hover:border-express/30 transition-all duration-500 hover:-translate-y-2">
+                    <div class="service-icon w-16 h-16 bg-express/10 rounded-2xl flex items-center justify-center mb-8 text-express transition-all duration-500">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7.5 7.5h-.75A2.25 2.25 0 004.5 9.75v7.5a2.25 2.25 0 002.25 2.25h7.5a2.25 2.25 0 002.25-2.25v-7.5a2.25 2.25 0 00-2.25-2.25h-.75m-6 3.75l3 3m0 0l3-3m-3 3V1.5m6 9h.75a2.25 2.25 0 012.25 2.25v7.5a2.25 2.25 0 01-2.25 2.25h-7.5a2.25 2.25 0 01-2.25-2.25v-.75"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Rádios</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Manutenção em rádios comunicadores e receptores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="py-24 bg-onyx-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+                <div class="float-anim">
+                    <span class="block text-5xl font-black yellow-gradient mb-2">15k+</span>
+                    <span class="text-xs uppercase tracking-[0.3em] text-gray-500">Dispositivos Salvos</span>
+                </div>
+                <div class="float-anim" style="animation-delay: 1s">
+                    <span class="block text-5xl font-black yellow-gradient mb-2">4.9/5</span>
+                    <span class="text-xs uppercase tracking-[0.3em] text-gray-500">Google Rating</span>
+                </div>
+                <div class="float-anim" style="animation-delay: 2s">
+                    <span class="block text-5xl font-black yellow-gradient mb-2">12</span>
+                    <span class="text-xs uppercase tracking-[0.3em] text-gray-500">Anos de Mercado</span>
+                </div>
+                <div class="float-anim" style="animation-delay: 3s">
+                    <span class="block text-5xl font-black yellow-gradient mb-2">24h</span>
+                    <span class="text-xs uppercase tracking-[0.3em] text-gray-500">Diagnóstico Urgente</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-onyx-800 tech-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-display font-bold text-white text-center mb-16 italic">"O padrão ouro em assistência técnica."</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="glass-dark p-8 rounded-3xl border border-white/5 relative">
+                    <div class="text-express mb-6 flex gap-1">★★★★★</div>
+                    <p class="text-gray-400 text-sm mb-10 italic leading-relaxed">"Recuperei todos os dados do meu MacBook que outra loja disse que estava 'morto'. O atendimento foi excepcional e o laboratório deles parece de filme sci-fi."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-express/20 rounded-full border border-express/50 flex items-center justify-center font-bold text-express">JD</div>
+                        <div>
+                            <p class="text-white font-bold text-sm">João Dantas</p>
+                            <p class="text-gray-600 text-[10px] uppercase tracking-widest font-bold">Arquiteto</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="glass-dark p-8 rounded-3xl border border-white/5 relative">
+                    <div class="text-express mb-6 flex gap-1">★★★★★</div>
+                    <p class="text-gray-400 text-sm mb-10 italic leading-relaxed">"Troca de tela do meu iPhone 15 Pro feita em 40 minutos enquanto tomei um café. Peça original e vedação perfeita. Incomparável em Betim."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-express/20 rounded-full border border-express/50 flex items-center justify-center font-bold text-express">AL</div>
+                        <div>
+                            <p class="text-white font-bold text-sm">Ana Luiza</p>
+                            <p class="text-gray-600 text-[10px] uppercase tracking-widest font-bold">Influenciadora</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="glass-dark p-8 rounded-3xl border border-white/5 relative">
+                    <div class="text-express mb-6 flex gap-1">★★★★★</div>
+                    <p class="text-gray-400 text-sm mb-10 italic leading-relaxed">"Consertamos todas as impressoras da nossa empresa com eles. Honestidade no orçamento e rapidez na entrega. O melhor parceiro PJ que já tivemos."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-express/20 rounded-full border border-express/50 flex items-center justify-center font-bold text-express">RM</div>
+                        <div>
+                            <p class="text-white font-bold text-sm">Rodrigo Mendes</p>
+                            <p class="text-gray-600 text-[10px] uppercase tracking-widest font-bold">Diretor de TI</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-onyx-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white">Dúvidas <span class="yellow-gradient">Frequentes</span></h2>
+                <div class="w-24 h-1 yellow-bg mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item glass-dark rounded-2xl border border-white/10 overflow-hidden">
+                    <div class="faq-header flex justify-between items-center p-6 cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">O orçamento é gratuito?</h4>
+                        <svg class="w-6 h-6 text-express" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="faq-content">
+                        <p class="text-gray-400 px-6 pb-6 text-sm">Sim! O orçamento é 100% gratuito e sem compromisso. Você pode trazer seu aparelho para uma análise completa em nosso laboratório.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="faq-item glass-dark rounded-2xl border border-white/10 overflow-hidden">
+                    <div class="faq-header flex justify-between items-center p-6 cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">Quais as formas de pagamento?</h4>
+                        <svg class="w-6 h-6 text-express" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="faq-content">
+                        <p class="text-gray-400 px-6 pb-6 text-sm">Aceitamos Pix, dinheiro e todos os cartões de crédito e débito. Parcelamos em até 5x sem juros no cartão de crédito.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="faq-item glass-dark rounded-2xl border border-white/10 overflow-hidden">
+                    <div class="faq-header flex justify-between items-center p-6 cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">Vocês emitem Nota Fiscal (NF)?</h4>
+                        <svg class="w-6 h-6 text-express" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="faq-content">
+                        <p class="text-gray-400 px-6 pb-6 text-sm">Com certeza. Emitimos Nota Fiscal para todos os serviços prestados, tanto para pessoa física (CPF) quanto para empresas (CNPJ), garantindo total transparência e segurança.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 4 -->
+                <div class="faq-item glass-dark rounded-2xl border border-white/10 overflow-hidden">
+                    <div class="faq-header flex justify-between items-center p-6 cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">Qual o horário de funcionamento aos Sábados?</h4>
+                        <svg class="w-6 h-6 text-express" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="faq-content">
+                        <p class="text-gray-400 px-6 pb-6 text-sm">Para sua comodidade, também abrimos aos Sábados. Nosso horário de atendimento é das 08:00h às 15:00h.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="contact" class="py-32 bg-onyx-800 text-center relative overflow-hidden tech-pattern">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] yellow-bg rounded-full blur-[180px] opacity-10"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <h2 class="text-5xl md:text-7xl font-display font-black text-white mb-8 tracking-tighter uppercase">Seu Aparelho Caiu na <span class="yellow-gradient">Água</span>?</h2>
+            <p class="text-xl text-gray-400 mb-12 font-light">Não espere o dano piorar! A oxidação interna é rápida e corrosiva. Traga imediatamente para uma desoxidação profissional e aumente as chances de recuperação completa.</p>
+            <a href="https://wa.me/5531971432275" class="inline-flex items-center gap-4 yellow-bg hover:shadow-yellow-intense text-onyx-900 text-lg font-black px-12 py-6 rounded-full transition-all hover:scale-105 uppercase tracking-widest">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <span>CHAMAR SUPORTE URGENTE</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-onyx-900 border-t border-white/5 text-gray-500 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 text-sm">
+            <div class="col-span-1 md:col-span-2">
+                 <a href="#home" class="flex items-center mb-6">
+                    <h1 class="font-display font-bold text-2xl tracking-wide text-white uppercase">
+                        <span class="font-sans tracking-tighter">[</span>E<span class="text-express">X</span>PRESS
+                    </h1>
+                </a>
+                <p class="max-w-md mb-6 leading-relaxed">Laboratório avançado de micro-eletrônica. Especializados em hardware premium e soluções corporativas de TI em Minas Gerais.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-express transition-colors"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-white font-bold text-sm uppercase tracking-widest mb-6">Unidade Centro</h3>
+                <p>R. Nicolau Alves de Melo, 118 - Centro, Betim - MG, 32600-046</p>
+            </div>
+            <div>
+                <h3 class="text-white font-bold text-sm uppercase tracking-widest mb-6">Concierge</h3>
+                <p class="mb-2 text-white font-bold text-lg">+55 31 97143-2275</p>
+                <p>contato@expresstech.com.br</p>
+                <div class="mt-4 inline-flex items-center gap-2 text-express">
+                    <span class="w-2 h-2 rounded-full bg-express animate-pulse"></span>
+                    Laboratório Aberto
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest">
+            <span>&copy; 2024 Manutenção Express. Todos os direitos reservados.</span>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-white">Privacidade</a>
+                <a href="#" class="hover:text-white">Termos de Garantia</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Services Modal -->
+    <div id="services-modal" class="hidden fixed inset-0 z-[100] bg-onyx-900/80 backdrop-blur-lg flex items-center justify-center p-4 transition-opacity duration-300 ease-in-out">
+        <div class="bg-onyx-800 w-full h-full max-w-7xl rounded-2xl border border-white/10 shadow-2xl flex flex-col relative">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center p-6 border-b border-white/10 flex-shrink-0">
+                <h2 class="text-2xl font-display font-bold text-white">Galeria de <span class="yellow-gradient">Serviços</span></h2>
+                <button id="close-modal-btn" class="text-gray-500 hover:text-express transition-colors">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Modal Content (Scrollable Grid) -->
+            <div class="p-6 md:p-8 overflow-y-auto">
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Placeholder Images -->
+                    <div class="group relative rounded-lg overflow-hidden aspect-square">
+                        <img src="https://placehold.co/600x600/0A0A0A/F9FF00?text=Troca+de+Tela" alt="Troca de Tela" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
+                        <a href="https://wa.me/5531971432275" target="_blank" class="absolute bottom-4 right-4 flex items-center gap-2 bg-whatsapp text-white px-3 py-1.5 rounded-full text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span>Orçamento</span>
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M11.64 3.36a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V6.44l-5.22 5.22a.75.75 0 01-1.06-1.06l5.22-5.22H7.5a.75.75 0 010-1.5h5.25a.75.75 0 01.75.75z"></path><path d="M4 4.75A.75.75 0 014.75 4h4.5a.75.75 0 010 1.5h-3.51L15 14.74V11.25a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h3.51L4 5.26V8.75a.75.75 0 01-1.5 0v-4A.75.75 0 014 4.75z"></path></svg>
+                        </a>
+                    </div>
+                    <div class="group relative rounded-lg overflow-hidden aspect-square">
+                        <img src="https://placehold.co/600x600/0A0A0A/F9FF00?text=Reparo+Placa" alt="Reparo de Placa" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
+                        <a href="https://wa.me/5531971432275" target="_blank" class="absolute bottom-4 right-4 flex items-center gap-2 bg-whatsapp text-white px-3 py-1.5 rounded-full text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span>Orçamento</span>
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M11.64 3.36a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V6.44l-5.22 5.22a.75.75 0 01-1.06-1.06l5.22-5.22H7.5a.75.75 0 010-1.5h5.25a.75.75 0 01.75.75z"></path><path d="M4 4.75A.75.75 0 014.75 4h4.5a.75.75 0 010 1.5h-3.51L15 14.74V11.25a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h3.51L4 5.26V8.75a.75.75 0 01-1.5 0v-4A.75.75 0 014 4.75z"></path></svg>
+                        </a>
+                    </div>
+                    <div class="group relative rounded-lg overflow-hidden aspect-square">
+                        <img src="https://placehold.co/600x600/0A0A0A/F9FF00?text=Upgrade+PC" alt="Upgrade de PC" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
+                        <a href="https://wa.me/5531971432275" target="_blank" class="absolute bottom-4 right-4 flex items-center gap-2 bg-whatsapp text-white px-3 py-1.5 rounded-full text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span>Orçamento</span>
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M11.64 3.36a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V6.44l-5.22 5.22a.75.75 0 01-1.06-1.06l5.22-5.22H7.5a.75.75 0 010-1.5h5.25a.75.75 0 01.75.75z"></path><path d="M4 4.75A.75.75 0 014.75 4h4.5a.75.75 0 010 1.5h-3.51L15 14.74V11.25a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h3.51L4 5.26V8.75a.75.75 0 01-1.5 0v-4A.75.75 0 014 4.75z"></path></svg>
+                        </a>
+                    </div>
+                    <div class="group relative rounded-lg overflow-hidden aspect-square">
+                        <img src="https://placehold.co/600x600/0A0A0A/F9FF00?text=Limpeza+Note" alt="Limpeza de Notebook" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
+                        <a href="https://wa.me/5531971432275" target="_blank" class="absolute bottom-4 right-4 flex items-center gap-2 bg-whatsapp text-white px-3 py-1.5 rounded-full text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span>Orçamento</span>
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M11.64 3.36a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V6.44l-5.22 5.22a.75.75 0 01-1.06-1.06l5.22-5.22H7.5a.75.75 0 010-1.5h5.25a.75.75 0 01.75.75z"></path><path d="M4 4.75A.75.75 0 014.75 4h4.5a.75.75 0 010 1.5h-3.51L15 14.74V11.25a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h3.51L4 5.26V8.75a.75.75 0 01-1.5 0v-4A.75.75 0 014 4.75z"></path></svg>
+                        </a>
+                    </div>
+                    <div class="group relative rounded-lg overflow-hidden aspect-square">
+                        <img src="https://placehold.co/600x600/0A0A0A/F9FF00?text=Troca+Bateria" alt="Troca de Bateria" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
+                        <a href="https://wa.me/5531971432275" target="_blank" class="absolute bottom-4 right-4 flex items-center gap-2 bg-whatsapp text-white px-3 py-1.5 rounded-full text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span>Orçamento</span>
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M11.64 3.36a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V6.44l-5.22 5.22a.75.75 0 01-1.06-1.06l5.22-5.22H7.5a.75.75 0 010-1.5h5.25a.75.75 0 01.75.75z"></path><path d="M4 4.75A.75.75 0 014.75 4h4.5a.75.75 0 010 1.5h-3.51L15 14.74V11.25a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h3.51L4 5.26V8.75a.75.75 0 01-1.5 0v-4A.75.75 0 014 4.75z"></path></svg>
+                        </a>
+                    </div>
+                    <div class="group relative rounded-lg overflow-hidden aspect-square">
+                        <img src="https://placehold.co/600x600/0A0A0A/F9FF00?text=Reparo+TV" alt="Reparo de TV" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
+                        <a href="https://wa.me/5531971432275" target="_blank" class="absolute bottom-4 right-4 flex items-center gap-2 bg-whatsapp text-white px-3 py-1.5 rounded-full text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span>Orçamento</span>
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M11.64 3.36a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V6.44l-5.22 5.22a.75.75 0 01-1.06-1.06l5.22-5.22H7.5a.75.75 0 010-1.5h5.25a.75.75 0 01.75.75z"></path><path d="M4 4.75A.75.75 0 014.75 4h4.5a.75.75 0 010 1.5h-3.51L15 14.74V11.25a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h3.51L4 5.26V8.75a.75.75 0 01-1.5 0v-4A.75.75 0 014 4.75z"></path></svg>
+                        </a>
+                    </div>
+                    <div class="group relative rounded-lg overflow-hidden aspect-square">
+                        <img src="https://placehold.co/600x600/0A0A0A/F9FF00?text=Conserto+Tablet" alt="Conserto de Tablet" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
+                        <a href="https://wa.me/5531971432275" target="_blank" class="absolute bottom-4 right-4 flex items-center gap-2 bg-whatsapp text-white px-3 py-1.5 rounded-full text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span>Orçamento</span>
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M11.64 3.36a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V6.44l-5.22 5.22a.75.75 0 01-1.06-1.06l5.22-5.22H7.5a.75.75 0 010-1.5h5.25a.75.75 0 01.75.75z"></path><path d="M4 4.75A.75.75 0 014.75 4h4.5a.75.75 0 010 1.5h-3.51L15 14.74V11.25a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h3.51L4 5.26V8.75a.75.75 0 01-1.5 0v-4A.75.75 0 014 4.75z"></path></svg>
+                        </a>
+                    </div>
+                    <div class="group relative rounded-lg overflow-hidden aspect-square">
+                        <img src="https://placehold.co/600x600/0A0A0A/F9FF00?text=Manutenção+Impressora" alt="Manutenção de Impressora" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
+                        <a href="https://wa.me/5531971432275" target="_blank" class="absolute bottom-4 right-4 flex items-center gap-2 bg-whatsapp text-white px-3 py-1.5 rounded-full text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span>Orçamento</span>
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M11.64 3.36a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V6.44l-5.22 5.22a.75.75 0 01-1.06-1.06l5.22-5.22H7.5a.75.75 0 010-1.5h5.25a.75.75 0 01.75.75z"></path><path d="M4 4.75A.75.75 0 014.75 4h4.5a.75.75 0 010 1.5h-3.51L15 14.74V11.25a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h3.51L4 5.26V8.75a.75.75 0 01-1.5 0v-4A.75.75 0 014 4.75z"></path></svg>
+                        </a>
+                    </div>
+                     <div class="group relative rounded-lg overflow-hidden aspect-square">
+                        <img src="https://placehold.co/600x600/0A0A0A/F9FF00?text=...e+muito+mais" alt="E muito mais" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
+                        <a href="https://wa.me/5531971432275" target="_blank" class="absolute bottom-4 right-4 flex items-center gap-2 bg-whatsapp text-white px-3 py-1.5 rounded-full text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <span>Orçamento</span>
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M11.64 3.36a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V6.44l-5.22 5.22a.75.75 0 01-1.06-1.06l5.22-5.22H7.5a.75.75 0 010-1.5h5.25a.75.75 0 01.75.75z"></path><path d="M4 4.75A.75.75 0 014.75 4h4.5a.75.75 0 010 1.5h-3.51L15 14.74V11.25a.75.75 0 011.5 0v4.5a.75.75 0 01-.75.75h-4.5a.75.75 0 010-1.5h3.51L4 5.26V8.75a.75.75 0 01-1.5 0v-4A.75.75 0 014 4.75z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5531971432275" target="_blank" class="fixed bottom-8 right-8 z-50 group">
+        <div class="absolute inset-0 bg-whatsapp rounded-full blur-xl opacity-40 group-hover:opacity-100 transition-opacity"></div>
+        <div class="relative bg-onyx-900 border-2 border-whatsapp text-whatsapp p-5 rounded-full shadow-2xl hover:scale-110 transition-all duration-300">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </div>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- General Link Handler ---
+            const clientWa = "https://wa.me/5531971432275?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Express%20Tech.";
+            
+            document.body.addEventListener('click', function(e) {
+                const target = e.target.closest('a');
+                if (target) {
+                    // Exclude modal buttons from this general logic
+                    if (target.id === 'ver-servicos-btn' || target.closest('#services-modal')) {
+                        return;
+                    }
+
+                    const href = target.getAttribute('href');
+                    
+                    if (!href || href === 'javascript:void(0)' || href === '') {
+                        e.preventDefault();
+                        window.open(clientWa, '_blank');
+                        return;
+                    }
+                    if (href === '#') return;
+
+                    if (href.startsWith('http') || href.includes('wa.me') || href.includes('whatsapp')) {
+                       e.preventDefault(); 
+                       window.open(href, '_blank');
+                    }
+                }
+            }, true);
+
+            // --- FAQ Accordion Logic ---
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const header = item.querySelector('.faq-header');
+                const content = item.querySelector('.faq-content');
+                const icon = header.querySelector('svg');
+
+                header.addEventListener('click', () => {
+                    const isExpanded = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+                    faqItems.forEach(otherItem => {
+                        otherItem.querySelector('.faq-content').style.maxHeight = null;
+                        otherItem.querySelector('svg').style.transform = 'rotate(0deg)';
+                    });
+
+                    if (!isExpanded) {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+
+            // --- Services Modal Logic ---
+            const verServicosBtn = document.getElementById('ver-servicos-btn');
+            const servicesModal = document.getElementById('services-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const body = document.body;
+
+            const openModal = () => {
+                servicesModal.classList.remove('hidden');
+                body.style.overflow = 'hidden';
+            };
+
+            const closeModal = () => {
+                servicesModal.classList.add('hidden');
+                body.style.overflow = '';
+            };
+
+            verServicosBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openModal();
+            });
+
+            closeModalBtn.addEventListener('click', closeModal);
+
+            servicesModal.addEventListener('click', (e) => {
+                if (e.target === servicesModal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !servicesModal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
